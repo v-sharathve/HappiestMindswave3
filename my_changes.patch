@@ -1,0 +1,29 @@
+diff --git a/config/search/search.j2 b/config/search/search.j2
+index c07d03a..48f23ca 100644
+--- a/config/search/search.j2
++++ b/config/search/search.j2
+@@ -21,6 +21,12 @@
+         { "name": "length",                         "type": "Edm.Int32",                "searchable": false, "retrievable": true },
+         { "name": "title",                          "type": "Edm.String",               "searchable": true,  "retrievable": true,  "filterable": true, "analyzer": "{{SEARCH_ANALYZER_NAME}}" },
+         { "name": "category",                       "type": "Edm.String",               "searchable": true,  "retrievable": true,  "filterable": true, "analyzer": "{{SEARCH_ANALYZER_NAME}}" },
++        { "name": "emp_name",                         "type": "Edm.String",               "searchable": true,  "retrievable": true,  "filterable": true, "analyzer": "{{SEARCH_ANALYZER_NAME}}" },
++        { "name": "assessment_year",                  "type": "Edm.String",               "searchable": true,  "retrievable": true,  "filterable": true, "sortable": false, "analyzer": "keyword" },
++        { "name": "manager_email",                    "type": "Edm.String",               "searchable": true,  "retrievable": true,  "filterable": true, "analyzer": "keyword" },
++        { "name": "manager_name",                     "type": "Edm.String",               "searchable": true,  "retrievable": true,  "filterable": true, "analyzer": "{{SEARCH_ANALYZER_NAME}}" },
++        { "name": "practice_manager_email",          "type": "Edm.String",               "searchable": true,  "retrievable": true,  "filterable": true, "analyzer": "keyword" },
++        { "name": "practice_manager_name",           "type": "Edm.String",               "searchable": true,  "retrievable": true,  "filterable": true, "analyzer": "{{SEARCH_ANALYZER_NAME}}" },
+         { "name": "filepath",                       "type": "Edm.String",               "searchable":true,   "retrievable": true,  "filterable": true, "analyzer":"standard"},
+         { "name": "url",                            "type": "Edm.String",               "searchable": false, "retrievable": true },
+         { "name": "summary",                        "type": "Edm.String",               "searchable": true,  "retrievable": true },
+diff --git a/config/search/search.settings.j2 b/config/search/search.settings.j2
+index 1d344c4..866b4df 100644
+--- a/config/search/search.settings.j2
++++ b/config/search/search.settings.j2
+@@ -2,6 +2,7 @@
+     "SEARCH_API_VERSION": "2025-05-01-preview",
+     "SEARCH_ANALYZER_NAME": "standard.lucene",
+     "EMBEDDINGS_VECTOR_DIMENSIONS": "3072",
++    "SEARCH_RAGINDEX_TOP_K": "10",
+     "SEARCH_RAG_INDEX_NAME": "ragindex-{{RESOURCE_TOKEN}}",
+     "SEARCH_QUERIES_INDEX_NAME": "nl2sql-{{RESOURCE_TOKEN}}-queries",
+     "SEARCH_TABLES_INDEX_NAME": "nl2sql-{{RESOURCE_TOKEN}}-tables",
